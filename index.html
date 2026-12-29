@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ✨</title>
+  <meta name="description" content="Celebrate the arrival of 2027 — countdown, fireworks and inspiring quotes." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;0,800;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap 5 + Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <!-- AOS (Animate On Scroll) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+  <!-- Swiper -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Global background stars + falling gold dust -->
+  <canvas id="starfield"></canvas>
+  <canvas id="goldDust"></canvas>
+
+  <!-- ===== Preloader ===== -->
+  <div id="preloader">
+    <div class="loader-ring"></div>
+    <p class="loader-text">Loading the magic of <span>2027</span>…</p>
+  </div>
+
+  <!-- ===== Scroll progress ===== -->
+  <div id="scrollProgress"></div>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand" href="#home"><i class="bi bi-stars"></i> NY<span>2027</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#popSection">2027</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quotes">Quotes</a></li>
+          <li class="nav-item"><a class="nav-link" href="#slider">Inspiration</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== HERO (jQuery Ripples water background) ===== -->
+  <header id="home" class="hero">
+    <div id="fireworks" class="fireworks-layer"></div>
+    <div class="hero-glow"></div>
+
+    <!-- hanging ornaments -->
+    <div class="ornaments" aria-hidden="true">
+      <span class="orn o1"><i class="bi bi-star-fill"></i></span>
+      <span class="orn o2 ball"><i class="bi bi-circle-fill"></i></span>
+      <span class="orn o3"><i class="bi bi-stars"></i></span>
+      <span class="orn o4"><i class="bi bi-stars"></i></span>
+      <span class="orn o5 ball"><i class="bi bi-circle-fill"></i></span>
+      <span class="orn o6"><i class="bi bi-star-fill"></i></span>
+    </div>
+
+    <div class="hero-content text-center" id="heroContent">
+      <p class="hero-eyebrow" data-aos="fade-down">Goodbye 2026 • Hello</p>
+      <h1 class="hero-year" data-aos="zoom-in" data-aos-duration="1400">
+        <span>2</span><span>0</span><span>2</span><span>7</span>
+      </h1>
+      <h2 class="hero-script" data-aos="fade-up" data-aos-delay="300">Happy New Year</h2>
+      <p class="hero-typed" data-aos="fade-up" data-aos-delay="500">
+        <span id="typed"></span>
+      </p>
+
+      <!-- Countdown -->
+      <div class="countdown" id="countdown" data-aos="zoom-in-up" data-aos-delay="700">
+        <div class="cd-box glow-border"><span id="cdDays">00</span><small>Days</small></div>
+        <div class="cd-box glow-border"><span id="cdHours">00</span><small>Hours</small></div>
+        <div class="cd-box glow-border"><span id="cdMins">00</span><small>Minutes</small></div>
+        <div class="cd-box glow-border"><span id="cdSecs">00</span><small>Seconds</small></div>
+      </div>
+      <div class="celebrate-msg d-none" id="celebrateMsg">🎉 It's 2027! Happy New Year! 🎉</div>
+
+      <div class="hero-btns" data-aos="fade-up" data-aos-delay="900">
+        <button class="btn btn-gold ripple-btn" id="celebrateBtn"><i class="bi bi-balloon-heart"></i> Celebrate Now</button>
+        <a href="#quotes" class="btn btn-outline-glass ripple-btn"><i class="bi bi-chat-quote"></i> Read Quotes</a>
+      </div>
+    </div>
+
+    <a href="#popSection" class="scroll-down" aria-label="Scroll down">
+      <span></span>
+      <small>Scroll</small>
+    </a>
+  </header>
+
+  <!-- ===== Scroll: 2026 balloon inflates, shakes, BLASTS → 2027 ===== -->
+  <section id="popSection" class="pop-section">
+    <div class="pop-sticky" id="popSticky">
+      <div class="pop-bg"></div>
+      <div class="pop-flash" id="popFlash"></div>
+      <div class="pop-shock" id="popShock"></div>
+
+      <div class="pop-stage" id="popStage">
+        <p class="pop-label">
+          <span class="lbl-old">Goodbye 2026 👋</span>
+          <span class="lbl-new">Welcome 2027 ✨</span>
+        </p>
+
+        <div class="year-stage">
+          <!-- old year balloon -->
+          <div class="old-year" id="oldYear">
+            <div class="old-float">
+              <div class="old-inner" id="oldInner">
+                <span>2</span><span>0</span><span>2</span><span>6</span>
+                <svg class="balloon-string" viewBox="0 0 40 160" aria-hidden="true">
+                  <path d="M20 0 C 4 40, 36 80, 20 115 S 8 150, 20 160" />
+                </svg>
+              </div>
+            </div>
+          </div>
+          <!-- new year -->
+          <h2 class="new-year" id="newYear"><span>2</span><span>0</span><span>2</span><span>7</span></h2>
+        </div>
+      </div>
+
+      <div class="pop-quote" id="popQuote">
+        <i class="bi bi-quote"></i>
+        <p>Tomorrow is the first blank page of a 365‑page book. <strong>Write a good one.</strong></p>
+        <span>— Brad Paisley</span>
+      </div>
+
+      <p class="pop-hint" id="popHint"><span id="popHintText">scroll to inflate 2026</span> <i class="bi bi-arrow-down"></i></p>
+    </div>
+  </section>
+
+  <!-- ===== Quotes ===== -->
+  <section id="quotes" class="section">
+    <span class="bokeh b1"></span><span class="bokeh b2"></span>
+    <div class="container position-relative">
+      <div class="section-head text-center" data-aos="fade-up">
+        <span class="section-tag">Words to begin with</span>
+        <h2 class="section-title">New Year <em>Quotes</em></h2>
+        <div class="title-divider"><i class="bi bi-star-fill"></i></div>
+        <p class="section-sub">Little sparks of wisdom to light up your first steps into 2027.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="0">
+          <div class="quote-card" data-tilt>
+            <i class="bi bi-quote q-watermark"></i>
+            <div class="q-icon"><i class="bi bi-sunrise"></i></div>
+            <p>“Cheers to a new year and another chance for us to get it right.”</p>
+            <span>— Oprah Winfrey</span>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="150">
+          <div class="quote-card" data-tilt>
+            <i class="bi bi-quote q-watermark"></i>
+            <div class="q-icon"><i class="bi bi-feather"></i></div>
+            <p>“And now we welcome the new year, full of things that have never been.”</p>
+            <span>— Rainer Maria Rilke</span>
+          </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+          <div class="quote-card" data-tilt>
+            <i class="bi bi-quote q-watermark"></i>
+            <div class="q-icon"><i class="bi bi-rocket-takeoff"></i></div>
+            <p>“The secret of getting ahead is getting started.”</p>
+            <span>— Mark Twain</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Quote slider (Swiper) ===== -->
+  <section id="slider" class="section slider-section">
+    <span class="bokeh b3"></span>
+    <div class="container position-relative">
+      <div class="section-head text-center" data-aos="fade-up">
+        <span class="section-tag">Daily dose</span>
+        <h2 class="section-title">Inspiration for <em>2027</em></h2>
+        <div class="title-divider"><i class="bi bi-star-fill"></i></div>
+      </div>
+
+      <div class="swiper quoteSwiper" data-aos="zoom-in-up">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="slide-card glow-border">
+              <i class="bi bi-quote"></i>
+              <p>You are never too old to set another goal or to dream a new dream.</p>
+              <span>— C.S. Lewis</span>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-card glow-border">
+              <i class="bi bi-quote"></i>
+              <p>What the new year brings to you will depend a great deal on what you bring to the new year.</p>
+              <span>— Vern McLellan</span>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-card glow-border">
+              <i class="bi bi-quote"></i>
+              <p>For last year's words belong to last year's language, and next year's words await another voice.</p>
+              <span>— T.S. Eliot</span>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-card glow-border">
+              <i class="bi bi-quote"></i>
+              <p>The best time to plant a tree was 20 years ago. The second best time is now.</p>
+              <span>— Chinese Proverb</span>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="slide-card glow-border">
+              <i class="bi bi-quote"></i>
+              <p>Write it on your heart that every day is the best day in the year.</p>
+              <span>— Ralph Waldo Emerson</span>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer text-center">
+    <div class="footer-bg-year" aria-hidden="true">2027</div>
+    <div class="container">
+      <h3 class="footer-script" data-aos="zoom-in">Happy New Year 2027</h3>
+      <p data-aos="fade-up">May this year bring new happiness, new goals, new achievements and a lot of new inspirations to your life.</p>
+      <small class="copy">Made with <i class="bi bi-heart-fill"></i> &amp; a little bit of magic ✨</small>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="ripple-btn" aria-label="Back to top"><i class="bi bi-arrow-up"></i></button>
+
+  <!-- ===== Scripts ===== -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery.ripples@0.6.3/dist/jquery.ripples.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.7/dist/index.umd.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
